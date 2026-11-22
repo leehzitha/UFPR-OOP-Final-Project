@@ -74,6 +74,19 @@ public class ListAvaliableFlavours extends javax.swing.JPanel {
         }
 
         initComponents();
+        Theme.nav(jButton2);
+        Theme.title(jLabel1);
+        Theme.primary(jButton1);
+        Theme.danger(btnRemoverSabor);
+        Theme.resetBackground(jToolBar1);
+        Theme.resetBackground(jToolBar2);
+        jToolBar1.setFloatable(false);
+        jToolBar2.setFloatable(false);
+        Theme.section(jLabel7);
+        Theme.section(jLabel8);
+        Theme.section(jLabel9);
+        Theme.section(labelPrecoPedido);
+        labelPrecoPedido.setForeground(Theme.PRIMARY);
 
         jLabel2.setText("Formato Selecionado: " + selectedFormat);
         jLabel4.setText("Cliente: " + selectedClient.getName());
@@ -255,7 +268,7 @@ public class ListAvaliableFlavours extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(21, 21, 21)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton2)
                         .addGap(252, 252, 252)
                         .addComponent(jLabel1))
                     .addGroup(layout.createSequentialGroup()

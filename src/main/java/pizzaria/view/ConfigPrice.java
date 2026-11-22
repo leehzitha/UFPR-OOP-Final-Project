@@ -66,14 +66,55 @@ public class ConfigPrice extends javax.swing.JPanel {
             }
         });
 
-        // Layout
-        add(jLabelTitle);
-        add(jLabelType);
-        add(jComboBoxType);
-        add(jLabelPrice);
-        add(jTextFieldPrice);
-        add(jButtonSalvar);
-        add(jButtonVoltar);
+        // Estilo
+        Theme.title(jLabelTitle);
+        Theme.primary(jButtonSalvar);
+        Theme.placeholder(jTextFieldPrice, "0,00");
+        javax.swing.JLabel jLabelHint = new javax.swing.JLabel("Valor em R$ cobrado por cm² de pizza");
+        Theme.section(jLabelHint);
+
+        javax.swing.JPanel card = new javax.swing.JPanel(new java.awt.GridBagLayout());
+        card.setOpaque(false); // o cartão branco vem da MainFrame
+
+        java.awt.GridBagConstraints c = new java.awt.GridBagConstraints();
+        c.anchor = java.awt.GridBagConstraints.WEST;
+        c.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        c.gridx = 0;
+        c.gridwidth = 2;
+        c.gridy = 0;
+        c.insets = new java.awt.Insets(0, 0, 4, 0);
+        card.add(jLabelTitle, c);
+        c.gridy = 1;
+        c.insets = new java.awt.Insets(0, 0, 20, 0);
+        card.add(jLabelHint, c);
+
+        c.gridwidth = 1;
+        c.insets = new java.awt.Insets(6, 0, 6, 16);
+        c.gridy = 2;
+        card.add(jLabelType, c);
+        c.gridy = 3;
+        card.add(jLabelPrice, c);
+
+        c.gridx = 1;
+        c.weightx = 1;
+        c.insets = new java.awt.Insets(6, 0, 6, 0);
+        c.gridy = 2;
+        card.add(jComboBoxType, c);
+        c.gridy = 3;
+        card.add(jTextFieldPrice, c);
+
+        javax.swing.JPanel buttons = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
+        buttons.setOpaque(false);
+        buttons.add(jButtonVoltar);
+        buttons.add(jButtonSalvar);
+        c.gridx = 0;
+        c.gridy = 4;
+        c.gridwidth = 2;
+        c.insets = new java.awt.Insets(20, 0, 0, 0);
+        card.add(buttons, c);
+
+        setLayout(new java.awt.GridBagLayout());
+        add(card);
     }
 
     private void carregarPrecoAtual() {

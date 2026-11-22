@@ -24,6 +24,13 @@ public class Home extends javax.swing.JPanel {
      */
     public Home(ClientController clientController, FlavourController flavourController, OrderController orderController, PriceTableController priceTableController) {
         initComponents();
+        Theme.hero(jLabel1);
+        Theme.section(jLabel2);
+        Theme.section(jLabel3);
+        for (javax.swing.JButton b : new javax.swing.JButton[]{jButton1, jButton2, jButton3, jButton4, jButton5, jButton6, jButton7}) {
+            Theme.large(b);
+        }
+        Theme.warning(jButton7);
         
         this.clientController = clientController;
         this.flavourController = flavourController;
@@ -137,7 +144,7 @@ public class Home extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        ListClient telaLista = new ListClient(this.clientController, this.flavourController, this.orderController, this.priceTableController);
+        ListClient telaLista = new ListClient(this.clientController, this.flavourController, this.orderController, this.priceTableController, true);
         javax.swing.JFrame mainScreen = (javax.swing.JFrame) javax.swing.SwingUtilities.getWindowAncestor(this);
         mainScreen.setContentPane(telaLista);
         mainScreen.revalidate();

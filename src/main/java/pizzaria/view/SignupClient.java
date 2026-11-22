@@ -31,6 +31,14 @@ public class SignupClient extends javax.swing.JPanel {
                         Client clientToEdit,
                         javax.swing.JPanel lastScreen) {
         initComponents();
+        Theme.nav(btnHome);
+        Theme.nav(jButton2);
+        Theme.title(jLabel4);
+        Theme.primary(jButton3);
+        Theme.neutral(jButton1);
+        Theme.placeholder(jTextField1, "Ex.: Maria");
+        Theme.placeholder(jTextField2, "Ex.: Silva");
+        Theme.placeholder(jTextField3, "Somente números");
         this.clientController = clientController;
         this.flavourController = flavourController;
         this.orderController = orderController;
@@ -62,8 +70,6 @@ public class SignupClient extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
         btnHome = new javax.swing.JButton();
-
-        setPreferredSize(new java.awt.Dimension(715, 380));
 
         jTextField1.setToolTipText("Nome do cliente");
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
@@ -102,7 +108,7 @@ public class SignupClient extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(276, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel4)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -110,13 +116,13 @@ public class SignupClient extends javax.swing.JPanel {
                         .addComponent(jTextField2)
                         .addComponent(jLabel2)
                         .addComponent(jLabel3)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 123, Short.MAX_VALUE)
+                        .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
                         .addComponent(jTextField3))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jButton1)
                         .addGap(18, 18, 18)
                         .addComponent(jButton3)))
-                .addGap(273, 273, 273))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(51, 51, 51)
                 .addComponent(btnHome)
@@ -149,7 +155,7 @@ public class SignupClient extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton3)
                     .addComponent(jButton1))
-                .addContainerGap(89, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }
 

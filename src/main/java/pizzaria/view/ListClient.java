@@ -34,14 +34,58 @@ public class ListClient extends javax.swing.JPanel {
                       FlavourController flavourController,
                       OrderController orderController,
                       PriceTableController priceTableController) {
+        this(clientController, flavourController, orderController, priceTableController, false);
+    }
+
+    /**
+     * @param orderMode true quando a tela é aberta por "Cadastrar Pedido":
+     *                  o foco passa a ser escolher o cliente do pedido.
+     */
+    public ListClient(ClientController clientController,
+                      FlavourController flavourController,
+                      OrderController orderController,
+                      PriceTableController priceTableController,
+                      boolean orderMode) {
         initComponents();
+        Theme.nav(btnVoltar);
+        Theme.title(jLabel1);
+        Theme.search(jTextField1, "Buscar cliente...");
+        jTextField1.setCaretColor(javax.swing.UIManager.getColor("TextField.caretForeground"));
+        Theme.primary(jButton4);
+        Theme.neutral(jButton5);
+        Theme.danger(jButton2);
+        Theme.neutral(jButton3);
         this.clientController = clientController;
         this.flavourController = flavourController;
         this.orderController = orderController;
         this.priceTableController = priceTableController;
         this.tableModel = (DefaultTableModel) jTable1.getModel();
 
+        if (orderMode) {
+            setupOrderMode();
+        }
+
         loadClients();
+    }
+
+    private void setupOrderMode() {
+        jLabel1.setText("Novo Pedido: selecione o cliente");
+
+        jButton5.setText("Continuar");
+        Theme.primary(jButton5);
+        jButton4.setText("Novo Cliente");
+        Theme.neutral(jButton4);
+        jButton2.setVisible(false);
+        jButton3.setVisible(false);
+
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2 && jTable1.getSelectedRow() >= 0) {
+                    jButton5ActionPerformed(null);
+                }
+            }
+        });
     }
 
     private void loadClients() {

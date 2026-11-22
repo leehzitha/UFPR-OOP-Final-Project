@@ -32,6 +32,10 @@ public class MakeOrder extends javax.swing.JPanel {
                      javax.swing.JPanel lastScreen,
                      Client selectedClient) {
         initComponents();
+        Theme.nav(jButton3);
+        Theme.title(jLabel1);
+        Theme.primary(jButton1);
+        Theme.neutral(jButton2);
         this.clientController = clientController;
         this.flavourController = flavourController;
         this.orderController = orderController;
@@ -124,7 +128,7 @@ public class MakeOrder extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(23, 23, 23)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButton3)
                 .addGap(5, 5, 5)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)

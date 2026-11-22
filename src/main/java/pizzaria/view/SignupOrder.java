@@ -26,6 +26,7 @@ public class SignupOrder extends javax.swing.JPanel {
         this.clientController = clientController;
         this.orderController = orderController;
         initComponents();
+        Theme.title(jLabel3);
 
         // Configura colunas reais da tabela de pedidos do cliente
         DefaultTableModel model = (DefaultTableModel) jTable2.getModel();

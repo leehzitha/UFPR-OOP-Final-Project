@@ -4,6 +4,7 @@
  */
 package pizzaria.controller;
 
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import pizzaria.model.Flavour;
@@ -66,6 +67,12 @@ public class FlavourController {
             flavourDao.delete(flavour);
             JOptionPane.showMessageDialog(null, "Sabor deletado com sucesso!");
             return true;
+        } catch (SQLIntegrityConstraintViolationException e) {
+            // O banco bloqueia porque o sabor aparece em algum pedido (chave estrangeira)
+            JOptionPane.showMessageDialog(null,
+                    "O sabor \"" + flavour.getName() + "\" já foi usado em pedidos e não pode ser excluído.",
+                    "Não foi possível excluir", JOptionPane.WARNING_MESSAGE);
+            return false;
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Erro ao apagar sabores: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             return false;

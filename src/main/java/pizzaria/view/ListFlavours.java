@@ -31,6 +31,12 @@ public class ListFlavours extends javax.swing.JPanel {
         this.flavourController = flavourController;
         this.lastScreen = lastScreen;
         initComponents();
+        Theme.nav(btnVoltar);
+        Theme.title(jLabel1);
+        Theme.search(jTextField1, "Buscar sabor pelo nome...");
+        Theme.primary(jButton4);
+        Theme.danger(jButton2);
+        Theme.neutral(jButton3);
         this.tableModel = (DefaultTableModel) jTable1.getModel();
 
         loadFlavours();

@@ -17,6 +17,8 @@ import pizzaria.model.Pizza;
 import pizzaria.model.PriceTable;
 import pizzaria.model.dao.DatabaseMigration;
 import pizzaria.view.Home;
+import pizzaria.view.MainFrame;
+import pizzaria.view.Theme;
 
 /**
  *
@@ -96,6 +98,8 @@ public class Pizzaria {
     }
     
     public static void main(String[] args) {
+        Theme.install();
+
         try {
             DatabaseMigration.migrate();
         } catch (Exception e) {
@@ -108,13 +112,14 @@ public class Pizzaria {
         OrderController orderController = new OrderController();
         PriceTableController priceTableController = new PriceTableController();
 
-        JFrame screen = new JFrame("Pizzaria - Sistema de Cadastro");
+        JFrame screen = new MainFrame("Pizzaria - Sistema de Cadastro");
         screen.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        screen.setSize(800, 600);
+        screen.setSize(960, 640);
+        screen.setMinimumSize(new java.awt.Dimension(880, 620));
         screen.setLocationRelativeTo(null);
 
         Home homeScreen = new Home(clientController, flavourController, orderController, priceTableController);
-        screen.add(homeScreen);
+        screen.setContentPane(homeScreen);
         screen.setVisible(true);
     }
 }
